@@ -9,4 +9,15 @@ doctrine:migrations:execute
 # validator component
 if not present install via composer require symfony/validator
 
+# on Read, fetch automatically
+#[Route('/product/{id}/comments/{comment_id}')]
+public function show(
+    Product $product,
+    #[MapEntity(expr: 'repository.find(comment_id)')]
+    Comment $comment
+): Response {
+}
+
+
+
 
