@@ -1,5 +1,5 @@
 ### Doctrine
-# php bin/console doctrine:migrations:diff
+# php bin/console doctrine:migrations:diff ( en mieux make:migration )
 ex:
 #[ORM\Column(length: 255)] => #[ORM\Column(length: 20)]
 
@@ -18,6 +18,21 @@ public function show(
 ): Response {
 }
 
+# lazy loading vs join
+$product = $productRepository->find($id); // we have only the product
+$category = $product->getCategory(); // we have proxi category
+$categoryName = $category->getName(); // here we have the category entity
+
+2 requests is done to get the category
+
+To avoid this use join in dql
+
+$query = $entityManager->createQuery(
+            'SELECT p, c
+            FROM App\Entity\Product p
+            INNER JOIN p.category c
+            WHERE p.id = :id'
+        )->setParameter('id', $productId);
 
 
 
